@@ -1,0 +1,42 @@
+[tool.poetry]
+name = "seal"
+version = "0.1.0"
+description = "."
+authors = ["Kosta Pavlovic"]
+readme = "README.md"
+packages = [{ include = "seal" }]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+torch = "2.7.1"
+torchvision = "0.22.1"
+numpy = "2.2.6"
+opencv-python = "4.10.0.84"
+av = "15.0.0"
+torchcodec = {version = "0.4.0", optional = true}
+decord = "0.6.0"
+lpips = "^0.1.4"
+pytorch-msssim = "^1.0.0"
+kornia = "^0.8.1"
+matplotlib = "^3.10.3"
+onnx = "^1.18.0"
+onnxruntime = "^1.22.1"
+
+[tool.poetry.group.dev.dependencies]
+pyyaml = "^6.0.2"
+pre-commit = "^4.2.0"
+mypy = "^1.16.1"
+pytest = "^8.4.1"
+pytest-mock = "^3.14.1"
+bandit = "^1.8.6"
+
+[tool.poetry.extras]
+torchcodec = ["torchcodec"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

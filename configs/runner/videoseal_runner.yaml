@@ -1,0 +1,92 @@
+# VideoSeal Runner Configuration
+
+video_dir: "/path"
+results_dir: "videoseal_inference_results"
+output_resolution:
+  width: 256
+  height: 256
+num_workers: 4
+backend: "decord"
+max_videos: 10
+message_length: 256
+
+# Metrics
+video_metrics:
+  - psnr
+  - ssim
+  - lpips
+  - vmaf
+
+watermark_metrics:
+  - ber
+
+# Augmentation Configuration
+augmentation:
+  augs:
+    rotate: 1.0
+    resize: 1.0
+    crop: 1.0
+    perspective: 1.0
+    hflip: 1.0
+    identity: 1.0
+    jpeg: 1.0
+    gaussian_blur: 1.0
+    gaussian_noise: 1.0
+    grayscale: 1.0
+    median_filter: 1.0
+    brightness: 1.0
+    contrast: 1.0
+    saturation: 1.0
+    hue: 1.0
+    h264: 1.0
+
+  augs_params:
+    rotate:
+      min_angle: -5
+      max_angle: 5
+    resize:
+      min_size: 0.8
+      max_size: 1
+    crop:
+      min_size: 0.8
+      max_size: 1.0
+    perspective:
+      min_distortion_scale: 0.05
+      max_distortion_scale: 0.1
+    hflip: {}
+    jpeg:
+      min_quality: 80
+      max_quality: 95
+    gaussian_blur:
+      min_kernel_size: 3
+      max_kernel_size: 7
+    gaussian_noise:
+      min_std: 0.01
+      max_std: 0.1
+    median_filter:
+      min_kernel_size: 3
+      max_kernel_size: 7
+    brightness:
+      min_factor: 0.9
+      max_factor: 1.1
+    contrast:
+      min_factor: 0.9
+      max_factor: 1.1
+    saturation:
+      min_factor: 0.8
+      max_factor: 1.2
+    hue:
+      min_factor: -0.1
+      max_factor: 0.1
+    h264:
+      min_crf: 23
+      max_crf: 28
+
+  num_augs: 2
+
+  masks:
+    kind: null
+
+# Random seeds
+seed:
+  augmentation: 42

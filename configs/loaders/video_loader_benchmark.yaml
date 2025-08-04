@@ -1,0 +1,12 @@
+# Video Loader Benchmark Configuration
+
+video_dir: data/
+max_videos: 10  # Set to 0 for all videos
+num_workers: 4
+
+output_resolution:
+  width: 256
+  height: 256
+
+# Backends to test (leave empty to test all available)
+backends: ["torchcodec", "torchvision", "decord", "opencv"]

@@ -1,0 +1,31 @@
+# Dataset Loader config for loading full videos
+
+### Basic settings ###
+video_dir: assets/
+batch_size: 1
+num_workers: 4
+backend: "decord"
+
+### Video loading mode ###
+mode: "full"
+
+### Mode related configs ###
+load_full_videos: True
+
+# Video processing settings
+output_resolution:
+  width: 256
+  height: 256
+
+shuffle: false
+skip_short_videos: false
+skip_long_videos: false
+
+# Clip mode settings (only used when mode="clips")
+clips_per_video: 2
+frames_per_clip: 16
+allow_clip_overlap: false
+
+# Buffer settings
+use_buffer: true
+max_buffer_size: 100

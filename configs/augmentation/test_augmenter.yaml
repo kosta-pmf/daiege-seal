@@ -1,0 +1,94 @@
+# Augmentation Configuration
+augmentation:
+  # Augmentation probabilities (0.0 to 1.0)
+  augs:
+    rotate: 1.0
+    resize: 1.0
+    crop: 1.0
+    perspective: 1.0
+    hflip: 1.0
+    identity: 1.0
+    jpeg: 1.0
+    gaussian_blur: 1.0
+    gaussian_noise: 1.0
+    grayscale: 1.0
+    median_filter: 1.0
+    brightness: 1.0
+    contrast: 1.0
+    saturation: 1.0
+    hue: 1.0
+    h264: 1.0
+
+  # Augmentation parameters
+  augs_params:
+    rotate:
+      min_angle: -30
+      max_angle: 30
+    resize:
+      min_size: 1
+      max_size: 1.2
+    crop:
+      min_size: 0.8
+      max_size: 1.0
+    perspective:
+      min_distortion_scale: 0.2
+      max_distortion_scale: 0.5
+    hflip: {}
+    jpeg:
+      min_quality: 50
+      max_quality: 95
+    gaussian_blur:
+      min_kernel_size: 3
+      max_kernel_size: 7
+    gaussian_noise:
+      min_std: 0.01
+      max_std: 0.1
+    median_filter:
+      min_kernel_size: 3
+      max_kernel_size: 7
+    brightness:
+      min_factor: 0.8
+      max_factor: 1.2
+    contrast:
+      min_factor: 0.8
+      max_factor: 1.2
+    saturation:
+      min_factor: 0.8
+      max_factor: 1.2
+    hue:
+      min_factor: -0.1
+      max_factor: 0.1
+    h264:
+      min_crf: 23
+      max_crf: 28
+
+  # Mask configuration
+  masks:
+    kind: null
+
+  # Number of augmentations per image/video
+  num_augs: 2
+
+# Augmentation seed
+seed:
+  augmentation: 42
+
+# Testing paths configuration
+testing:
+  paths:
+    image_folder: "/path"
+    video_path: "/path"
+    output_dir: "augmentation_test_results"
+
+# Video loader configuration
+video_loader:
+  output_resolution:
+    width: 256
+    height: 256
+  num_workers: 4
+  backend: "decord"
+
+# Image processing configuration
+image_processing:
+  resize: [256, 256]
+  fps: 24

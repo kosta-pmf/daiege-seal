@@ -1,0 +1,5 @@
+scripting_first: True         # prefer scripting over tracing
+freeze: True                 # freeze the model for inference
+optimize_for_inference: False  # legacy optimization; often unnecessary if freeze=True
+strict_trace: True           # only used if tracing fallback happens controls whether trace throws an error if the model is not traceable (i.e. if it contains control flow like if statements)
+precision: "fp32"

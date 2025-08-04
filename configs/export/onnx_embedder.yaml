@@ -1,0 +1,17 @@
+opset: 18
+do_constant_folding: False
+dynamo: False         # legacy exporter for scripted; True for eager model
+precision: "fp32"     # precision
+apply_patches: True  # ReLU/interpolate overrides
+input_names:
+  - imgs
+  - msgs
+output_names:
+  - out
+dynamic_axes: # batch dimension is dynamic
+  imgs:
+    0: "N"
+  msgs:
+    0: "N"
+  out:
+    0: "N"
